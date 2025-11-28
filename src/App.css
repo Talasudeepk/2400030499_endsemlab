@@ -1,0 +1,219 @@
+/* Base reset-ish */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+/* THEME WRAPPER */
+.app {
+  min-height: 100vh;
+  padding: 16px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Light Theme */
+.app-light {
+  background: #f5f5f8;
+  color: #111827;
+}
+
+/* Dark Theme */
+.app-dark {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.app-dark .app-header {
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+.app-header h1 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #111827;
+  color: #f9fafb;
+}
+
+.app-light .theme-toggle {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.app-dark .theme-toggle {
+  background: #f9fafb;
+  color: #111827;
+}
+
+/* Layout */
+.app-main {
+  display: grid;
+  grid-template-columns: 1.1fr 1.9fr;
+  gap: 16px;
+}
+
+/* Stack columns on small screens */
+@media (max-width: 768px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Card */
+.card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.app-dark .card {
+  background: rgba(15, 23, 42, 0.98);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+}
+
+.card h2 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+/* Quick actions pills */
+.pill-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: #e5e7eb;
+}
+
+.app-dark .pill {
+  background: #1f2937;
+  color: #e5e7eb;
+}
+
+/* Table */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 8px 6px;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+th {
+  font-weight: 600;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Attendance list */
+.attendance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.attendance-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.app-dark .attendance-item {
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.course-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.attendance-text {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.attendance-badge {
+  min-width: 52px;
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #10b98122;
+  border: 1px solid #10b98166;
+}
+
+.app-dark .attendance-badge {
+  background: #10b98133;
+  border-color: #10b981aa;
+}
+
+/* Footer */
+.app-footer {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  text-align: center;
+  opacity: 0.7;
+}
